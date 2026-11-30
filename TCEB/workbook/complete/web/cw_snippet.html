@@ -1,0 +1,28 @@
+
+<!-- Workbook: Complete Workbook mode (opened from /business/complete-workbook) + "last working in" stamp. Same block on all six chapters. -->
+<script>
+(function(){var d=document,h=d.documentElement,m=location.pathname.match(/workbook-ch(\d)/),n=m?+m[1]:0;if(!n)return;
+function stamp(e){var t=e.target;if(t&&t.closest&&t.closest('.wb-tool')){try{localStorage.setItem('tceb-workbook-last',JSON.stringify({ch:n,t:Date.now()}))}catch(x){}}}
+d.addEventListener('input',stamp,true);d.addEventListener('click',stamp,true);
+var cw=/[?&]from=complete(&|$)/.test(location.search);try{if(cw)sessionStorage.setItem('tceb-cw','1');else cw=sessionStorage.getItem('tceb-cw')==='1'}catch(x){}
+if(!cw)return;h.classList.remove('gate');h.classList.add('wbc-cw');
+var NX={1:['Decisions.','Chapter 2 · The Source Code Behind Every Result',2],2:['Systems.','Chapter 3 · Your Best Work, Repeated by Everyone',3],3:['Routines.','Chapter 4 · The Rhythm That Builds Unstoppable Momentum',4],4:['Environment.','Chapter 5 · The Culture That Makes Excellence Contagious',5],5:['Be the Exception.','Chapter 6 · From Ordinary to Legendary',6],6:['Every chapter, every resource.','Back to the Complete Workbook: all six chapters and everything to print.',0]};
+d.addEventListener('DOMContentLoaded',function(){
+  var w=d.querySelector('.wb-bar .wb-wrap'),t=w&&w.querySelector('.wb-t');
+  if(w){var a=d.createElement('a');a.className='wbc-back';a.href='/business/complete-workbook#ch';a.textContent='← All chapters';if(t)t.after(a);else w.prepend(a)}
+  var x=NX[n],f=d.getElementById('finish');if(!x||!f)return;
+  var href=x[2]?'/business/workbook-ch'+x[2]+'?from=complete':'/business/complete-workbook#ch',go=x[2]?'Go to Chapter '+x[2]:'All chapters';
+  var s=d.createElement('section');s.className='wbc-nx';
+  s.innerHTML='<div class="wbc-wrap"><a class="wbc-nx-a" href="'+href+'"><div><b class="wbc-nx-h">'+(x[2]?'Next: ':'')+x[0]+'</b><p class="wbc-nx-p">'+x[1]+'</p></div><span class="wbc-go">'+go+'<span>→</span></span></a></div>';
+  f.after(s)})})();
+</script>
+<style>
+.wbc-back{display:inline-flex;align-items:center;margin-left:18px;padding:6px 16px 6px 0;border-right:1px solid #d5d9de;color:#0B0B0D;text-decoration:none;font:700 11px/1.1 Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.wbc-back:hover{color:#e1132e}
+.wbc-nx{padding:56px 0 64px;background:#f3f3f1}
+.wbc-nx-a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:30px 32px;background:#fff;border-top:5px solid #0B0B0D;box-shadow:0 1px 0 #e4e1db,0 10px 28px rgba(11,11,13,.07);text-decoration:none;color:#0B0B0D;transition:transform .25s,box-shadow .25s}
+.wbc-nx-a:hover{transform:translateY(-3px);box-shadow:0 1px 0 #e4e1db,0 20px 36px rgba(11,11,13,.12)}
+.wbc-nx-h{display:block;font:600 38px/.92 'bebas-neue-pro','bebas-neue-pro-semiexpanded',Impact,'Arial Narrow',sans-serif;text-transform:uppercase}
+.wbc-nx-p{margin:8px 0 0;font:400 15px/1.45 Inter,Arial,sans-serif;color:#555;text-wrap:balance}
+@media (max-width:767px){.wbc-back{margin-left:10px;padding-right:10px;letter-spacing:.08em}.wbc-nx-a{grid-template-columns:1fr;padding:26px 22px}.wbc-nx-h{font-size:32px}}
+</style>

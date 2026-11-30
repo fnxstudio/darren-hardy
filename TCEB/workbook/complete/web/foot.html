@@ -1,0 +1,17 @@
+<!-- Complete Workbook: chapter status and "pick up where you left off", from the answers each chapter page saves in this browser -->
+<script>
+(function(){
+var NAMES={ch1:'The Operating System',ch2:'Decisions',ch3:'Systems',ch4:'Routines',ch5:'Environment',ch6:'Be the Exception'};
+function count(k){try{var s=JSON.parse(localStorage.getItem('tceb-workbook-'+k)||'{}')||{};var n=0;
+  for(var x in s){var v=s[x];if(x==='checkdate'||x==='c_today'||x==='c_rerun'||x==='crUser')continue;
+    if(v&&v!==true&&(typeof v!=='object'||Object.keys(v).length))n++}return n}catch(e){return 0}}
+var best=null;
+Object.keys(NAMES).forEach(function(k){var n=count(k),st=document.querySelector('[data-st='+k+']'),go=document.querySelector('[data-go='+k+']');
+  if(n){if(st){st.textContent=n+(n>1?' answers saved':' answer saved');st.classList.add('is-prog')}if(go)go.textContent='Keep going';best=k}});
+var last=null;try{last=JSON.parse(localStorage.getItem('tceb-workbook-last')||'null')}catch(e){}
+var k=last&&last.ch?'ch'+last.ch:best;
+if(k&&NAMES[k]){var r=document.getElementById('resume'),l=document.getElementById('lastCh'),a=document.getElementById('resumeA');
+  if(l)l.textContent='Chapter\u00a0'+k.slice(2)+'\u00a0\u00b7\u00a0'+NAMES[k];
+  if(a)a.setAttribute('href','/business/workbook-'+k+'?from=complete');if(r)r.classList.add('is-on')}
+})();
+</script>
